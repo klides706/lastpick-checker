@@ -17,7 +17,7 @@ set OUT=build
 if not exist "%OUT%" mkdir "%OUT%"
 
 echo Компиляция...
-"%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /debug- ^
+"%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /debug- /codepage:65001 ^
   /out:"%OUT%\LastPick-Checker.exe" ^
   /win32manifest:app.manifest ^
   /win32icon:icon.ico ^

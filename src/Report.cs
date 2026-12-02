@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -175,8 +175,8 @@ namespace LastPickChecker
             return
             "*{box-sizing:border-box}body{margin:0;background:#0d0f14;color:#e6e8ee;font:15px/1.55 'Segoe UI',system-ui,sans-serif}" +
             ".wrap{max-width:1100px;margin:0 auto;padding:0 20px}" +
-            "header{background:linear-gradient(180deg,#161a24,#0d0f14);border-bottom:1px solid #232838;padding:28px 0 22px}" +
-            ".brand{color:#7c8aa5;font-size:13px;letter-spacing:.08em;text-transform:uppercase}" +
+            "header{background:linear-gradient(180deg,#161a24,#0d0f14);border-bottom:2px solid #ff6a00;padding:28px 0 22px}" +
+            ".brand{color:#ff8a1f;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}" +
             "h1{margin:6px 0 12px;font-size:30px}" +
             ".meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:#98a2b8;font-size:13px}" +
             "h2{margin:34px 0 14px;font-size:20px}h3.cat{margin:28px 0 10px;font-size:14px;color:#7c8aa5;text-transform:uppercase;letter-spacing:.06em}" +

@@ -9,7 +9,7 @@ set FW=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319
 
 if not exist build mkdir build
 
-"%CSC%" /nologo /target:exe /platform:anycpu /main:LastPickChecker.SelfTest ^
+"%CSC%" /nologo /target:exe /platform:anycpu /codepage:65001 /main:LastPickChecker.SelfTest ^
   /out:build\selftest.exe ^
   /r:"%FW%\System.dll" /r:"%FW%\System.Core.dll" /r:"%FW%\System.Drawing.dll" ^
   /r:"%FW%\System.Windows.Forms.dll" /r:"%FW%\System.Management.dll" ^

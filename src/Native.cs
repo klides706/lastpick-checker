@@ -106,6 +106,44 @@ namespace LastPickChecker
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool SetProcessDPIAware();
 
+        // --- Память чужого процесса (JavaMemoryCheck, 02.12.2026) ---
+        public const uint PROCESS_QUERY_INFORMATION = 0x0400;
+        public const uint PROCESS_VM_READ = 0x0010;
+        public const uint MEM_COMMIT = 0x1000;
+        public const uint MEM_PRIVATE = 0x20000;
+        public const uint MEM_MAPPED = 0x40000;
+        public const uint PAGE_NOACCESS = 0x01;
+        public const uint PAGE_GUARD = 0x100;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct MEMORY_BASIC_INFORMATION
+        {
+            public IntPtr BaseAddress;
+            public IntPtr AllocationBase;
+            public uint AllocationProtect;
+            public IntPtr RegionSize;
+            public uint State;
+            public uint Protect;
+            public uint Type;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern IntPtr VirtualQueryEx(IntPtr process, IntPtr address, out MEMORY_BASIC_INFORMATION info, IntPtr length);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool ReadProcessMemory(IntPtr process, IntPtr address, byte[] buffer, IntPtr size, out IntPtr read);
+
+        // --- Тёмная тема окна (MainForm) ---
+        [DllImport("dwmapi.dll")]
+        public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+
+        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
+        public static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
+
         // --- Время последней записи в ключ реестра ---
         [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
         public static extern int RegQueryInfoKeyW(

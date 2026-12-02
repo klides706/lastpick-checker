@@ -7,7 +7,7 @@ namespace LastPickChecker
 {
     public static class App
     {
-        public const string Version = "1.0.0";
+        public const string Version = "1.9.0";   // релизы на GitHub: v1.8.3 → v1.9.0
 
         /// <summary>Куда отправляется готовый отчёт. Эндпоинт на сайте: api/checker.php</summary>
         public const string UploadUrl = "https://lastpick.ru/api/checker.php";
@@ -34,6 +34,7 @@ namespace LastPickChecker
             l.Add(new UsbCheck());
             l.Add(new StartupCheck());
             l.Add(new MinecraftCheck());
+            l.Add(new JavaMemoryCheck());
             l.Add(new NetworkCheck());
             l.Add(new ScreenCheck());
             l.Add(new AntiForensicsCheck());
